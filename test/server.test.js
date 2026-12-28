@@ -32,3 +32,12 @@ test('reports an unavailable port', async (t) => {
   }));
   await assert.rejects(startServer(server.address().port), { code: 'EADDRINUSE' });
 });
+
+test('does not log server startup when informational logging is disabled', async (t) => {
+  const log = t.mock.method(console, 'log', () => {});
+  const server = await startServer(0, false);
+  t.after(() => new Promise((resolve, reject) => {
+    server.close((error) => error ? reject(error) : resolve());
+  }));
+  assert.equal(log.mock.callCount(), 0);
+});

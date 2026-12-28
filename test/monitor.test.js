@@ -92,6 +92,32 @@ test('reports SendGrid acceptance without claiming delivery', async () => {
   assert.doesNotMatch(log, /email sent/);
 });
 
+test('disabling logs suppresses check and email acceptance messages', async () => {
+  const fetchMock = mockFetch(500);
+
+  await runCheck(loadConfig({ ...env, LOG_ENABLED: 'false' }));
+
+  assert.equal(fetchMock.mock.callCount(), 2);
+  assert.equal(console.log.mock.callCount(), 0);
+});
+
+test('email failures remain visible when logs are disabled', async () => {
+  mockFetch(500, 401);
+
+  await runCheck(loadConfig({ ...env, LOG_ENABLED: 'false' }));
+
+  assert.equal(console.log.mock.callCount(), 0);
+  assert.match(format(...console.error.mock.calls[0].arguments), /HTTP 401/);
+});
+
+test('informational logging defaults to enabled and validates its setting', () => {
+  assert.equal(loadConfig(env).logEnabled, true);
+  assert.equal(loadConfig({ ...env, LOG_ENABLED: 'true' }).logEnabled, true);
+  assert.equal(loadConfig({ ...env, LOG_ENABLED: 'false' }).logEnabled, false);
+  assert.throws(() => loadConfig({ ...env, LOG_ENABLED: '' }), /LOG_ENABLED/);
+  assert.throws(() => loadConfig({ ...env, LOG_ENABLED: 'yes' }), /LOG_ENABLED/);
+});
+
 test('rejects missing or invalid settings', () => {
   assert.throws(() => loadConfig({ ...env, PORT: '' }), /PORT/);
   for (const port of ['0', '65536', '1.5', 'abc']) {

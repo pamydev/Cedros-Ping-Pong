@@ -5,7 +5,7 @@ import { startServer } from './server.js';
 let server;
 try {
   const config = loadConfig(process.env);
-  server = await startServer(config.port);
+  server = await startServer(config.port, config.logEnabled);
   await startMonitor(config);
 } catch (error) {
   server?.close();

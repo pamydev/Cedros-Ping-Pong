@@ -6,6 +6,7 @@ const MAX_TIMER_DELAY_MS = 2 ** 31 - 1;
 export function loadConfig(env) {
   return {
     port: readPort(env),
+    logEnabled: readLogEnabled(env),
     targetUrl: readHttpUrl(env, 'TARGET_URL'),
     intervalMs: readDurationMs(env, 'CHECK_INTERVAL_MINUTES', DEFAULT_INTERVAL_MINUTES, 60_000),
     timeoutMs: readDurationMs(env, 'REQUEST_TIMEOUT_SECONDS', DEFAULT_TIMEOUT_SECONDS, 1_000),
@@ -15,6 +16,13 @@ export function loadConfig(env) {
       to: readRequired(env, 'ALERT_EMAIL_TO'),
     },
   };
+}
+
+function readLogEnabled(env) {
+  const value = env.LOG_ENABLED?.trim().toLowerCase();
+  if (value === undefined || value === 'true') return true;
+  if (value === 'false') return false;
+  throw new Error('LOG_ENABLED must be true or false');
 }
 
 function readPort(env) {

@@ -1,7 +1,7 @@
 import { once } from 'node:events';
 import { createServer } from 'node:http';
 
-export async function startServer(port) {
+export async function startServer(port, logEnabled = true) {
   const server = createServer((request, response) => {
     if (request.method === 'GET' && request.url === '/health') {
       response.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -15,6 +15,6 @@ export async function startServer(port) {
 
   server.listen(port);
   await once(server, 'listening');
-  console.log(`Health server listening on port ${port}`);
+  if (logEnabled) console.log(`Health server listening on port ${port}`);
   return server;
 }

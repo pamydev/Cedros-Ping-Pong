@@ -18,6 +18,7 @@ npm start
 | Variable | Required | Default | Description |
 | --- | --- | --- | --- |
 | `PORT` | yes | | Port for the HTTP health server (1–65535) |
+| `LOG_ENABLED` | no | `true` | Set to `false` to hide informational console logs; errors remain visible |
 | `TARGET_URL` | yes | | Full URL to check |
 | `CHECK_INTERVAL_MINUTES` | no | `10` | Time between checks |
 | `REQUEST_TIMEOUT_SECONDS` | no | `10` | Time to wait for the host |
