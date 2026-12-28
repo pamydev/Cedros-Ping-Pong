@@ -25,6 +25,18 @@ npm start
 | `ALERT_EMAIL_FROM` | yes | | Verified sender address |
 | `ALERT_EMAIL_TO` | yes | | Alert recipient |
 
+## Running with PM2
+
+With PM2 installed and `.env` configured, run:
+
+```sh
+pm2 start ecosystem.config.cjs
+pm2 logs cedros-ping-pong
+```
+
+After changing `.env`, run `pm2 restart cedros-ping-pong`. To stop the app, run
+`pm2 stop cedros-ping-pong`.
+
 ## Behavior
 
 - `GET /health` returns HTTP 200 while the server is running. It does not report the monitored host's status.
